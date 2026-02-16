@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>👼 ANGE RP - Recrutement Staff 👼</title>
+
+<style>
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif;}
+body{
+    background:linear-gradient(135deg,#000,#1a0000,#000);
+    background-size:400% 400%;
+    animation:bg 10s infinite alternate;
+    color:white;
+}
+@keyframes bg{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+.container{
+    width:85%;
+    max-width:1000px;
+    margin:50px auto;
+    padding:40px;
+    background: rgba(15,15,15,0.95);
+    border-radius:20px;
+    box-shadow:0 0 50px red;
+}
+h1{
+    text-align:center;
+    font-size:55px;
+    color:red;
+    text-shadow:0 0 20px red,0 0 40px darkred;
+}
+.subtitle{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:18px;
+    opacity:0.8;
+}
+h2{
+    margin-top:30px;
+    margin-bottom:15px;
+    padding-left:10px;
+    border-left:4px solid red;
+    color:#ff4d4d;
+}
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid red;
+    background:#111;
+    color:white;
+    transition:0.3s;
+}
+input:focus, textarea:focus{
+    outline:none;
+    box-shadow:0 0 15px red;
+    transform:scale(1.02);
+}
+.checkbox{
+    margin-top:20px;
+}
+.buttons{
+    text-align:center;
+    margin-top:30px;
+}
+button{
+    padding:15px 40px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.submit{
+    background:red;
+    color:white;
+    box-shadow:0 0 20px red;
+}
+.submit:hover{
+    background:#cc0000;
+    box-shadow:0 0 35px red;
+    transform:scale(1.05);
+}
+.reset{
+    background:#222;
+    color:white;
+}
+.reset:hover{
+    background:#444;
+}
+.footer{
+    text-align:center;
+    margin-top:40px;
+    opacity:0.5;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>👼 ANGE RP 👼</h1>
+<p class="subtitle">
+🔥 Recrutement Staff Officiel 🔥<br>
+⚖️ L'élite ne se recrute pas… elle se mérite ⚖️
+</p>
+
+<form id="staffForm">
+
+<h2>👤 Informations Générales</h2>
+
+Pseudo Discord @:
+<input type="text" id="discord" required>
+
+Pseudo Roblox @:
+<input type="text" id="roblox" required>
+
+Âge IRL:
+<input type="number" id="age" required>
+
+<h2>🔥 Motivation</h2>
+
+Pourquoi tu veux être staff:
+<textarea id="motivation" rows="4" required></textarea>
+
+Quel rôle veux-tu en particulier:
+<input type="text" id="role" required>
+
+<h2>📚 Connaissances RP</h2>
+
+Pour toi un pas un autres:
+<textarea id="pa" rows="3" required></textarea>
+
+C quoi le Pain:
+<textarea id="pain" rows="3" required></textarea>
+
+C quoi le Fear:
+<textarea id="fear" rows="3" required></textarea>
+
+C quoi le Metagaming:
+<textarea id="metagaming" rows="3" required></textarea>
+
+C quoi le Powergaming:
+<textarea id="powergaming" rows="3" required></textarea>
+
+<h2>⚖️ Discipline / Scénarios</h2>
+
+Si un staff ne respecte pas les règles que fais-tu ?:
+<textarea id="staff_regle" rows="4" required></textarea>
+
+Si quelqu’un fait une action HRP quelle sanction mettra tu ?:
+<textarea id="hrp" rows="4" required></textarea>
+
+Si un staff se dispute avec un autre staff que fais-tu ?:
+<textarea id="dispute" rows="4" required></textarea>
+
+<div class="checkbox">
+<label>
+<input type="checkbox" id="reglement" required>
+ Je confirme avoir lu le règlement staff de ANGE RP.
+</label>
+</div>
+
+<div class="buttons">
+<button type="submit" class="submit">🚀 Envoyer la candidature</button>
+<button type="reset" class="reset">🔄 Réinitialiser</button>
+</div>
+
+</form>
+
+<div class="footer">
+© 2026 ANGE RP - Tous droits réservés
+</div>
+
+</div>
+
+<script>
+document.getElementById("staffForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const webhookURL = "https://discord.com/api/webhooks/1473053082429689979/tXFwFkwXA4mzARf19DcoiRNwY6ghDRpHPBdtH6o-7BkCZJuCaYOEv34vJn451DZ8LbpT"; // Remplace par ton webhook Discord
+
+    const data = {
+        content: "📩 **Nouvelle Candidature Staff - ANGE RP**",
+        embeds: [{
+            title: "👼 Nouvelle candidature",
+            color: 16711680,
+            fields: [
+                { name: "Discord", value: document.getElementById("discord").value },
+                { name: "Roblox", value: document.getElementById("roblox").value },
+                { name: "Âge", value: document.getElementById("age").value },
+                { name: "Motivation", value: document.getElementById("motivation").value },
+                { name: "Rôle", value: document.getElementById("role").value },
+                { name: "Pas un autres", value: document.getElementById("pa").value },
+                { name: "Pain", value: document.getElementById("pain").value },
+                { name: "Fear", value: document.getElementById("fear").value },
+                { name: "Metagaming", value: document.getElementById("metagaming").value },
+                { name: "Powergaming", value: document.getElementById("powergaming").value },
+                { name: "Staff ne respecte pas les règles", value: document.getElementById("staff_regle").value },
+                { name: "Action HRP", value: document.getElementById("hrp").value },
+                { name: "Dispute staff", value: document.getElementById("dispute").value }
+            ],
+            footer: { text: "ANGE RP - Recrutement Staff" }
+        }]
+    };
+
+    fetch(webhookURL, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(response=>{
+        if(response.ok){
+            alert("✅ Candidature envoyée avec succès !");
+            document.getElementById("staffForm").reset();
+        }else{
+            alert("❌ Erreur lors de l'envoi.");
+        }
+    })
+    .catch(error=>{
+        alert("❌ Problème de connexion.");
+    });
+});
+</script>
+
+</body>
+</html>
